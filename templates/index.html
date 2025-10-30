@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detector - AI Email Security</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <h1>SpamGuard</h1>
+                </div>
+                <p class="tagline">Intelligent Email Security Powered by Machine Learning</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="hero">
+                <h2>Detect Spam Instantly</h2>
+                <p>Harness the power of Machine Learning to identify spam emails instantly. Our intelligent Naive Bayes model scans your message and tells you whether it's safe or spam — all in seconds.</p>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="form-container">
+                    <label for="email-content" class="form-label">Enter Email Content</label>
+                    <textarea 
+                        id="email-content" 
+                        class="email-textarea" 
+                        placeholder="Paste your email content here... (subject + body)"
+                        rows="8"
+                    ></textarea>
+                    <button id="detect-btn" class="detect-button">Analyze Email</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div id="result-card" class="result-card">
+                    <div class="result-header">
+                        <span id="result-icon" class="result-icon"></span>
+                        <h3 id="result-title">Analysis Result</h3>
+                    </div>
+                    
+                    <div class="result-message">
+                        <p id="result-message"></p>
+                    </div>
+
+                    <div class="confidence-section">
+                        <div class="confidence-item">
+                            <label>Spam Probability</label>
+                            <div class="progress-bar">
+                                <div id="spam-progress" class="progress-fill spam"></div>
+                            </div>
+                            <span id="spam-percentage" class="percentage">0%</span>
+                        </div>
+
+                        <div class="confidence-item">
+                            <label>Legitimate Probability</label>
+                            <div class="progress-bar">
+                                <div id="legitimate-progress" class="progress-fill legitimate"></div>
+                            </div>
+                            <span id="legitimate-percentage" class="percentage">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="confidence-score">
+                        <p>Confidence Score: <strong id="confidence-score">0%</strong></p>
+                    </div>
+                </div>
+
+                <button id="analyze-again-btn" class="analyze-again-button">Analyze Another Email</button>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing email...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="error-message hidden"></div>
+        </main>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h3>Why Choose SpamGuard?</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Instant Detection</h4>
+                    <p>Get results in seconds using advanced ML algorithms</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>High Accuracy</h4>
+                    <p>Naive Bayes model trained on thousands of emails</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Privacy First</h4>
+                    <p>Your emails are never stored or shared</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 SpamGuard. Powered by Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
